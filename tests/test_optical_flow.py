@@ -198,6 +198,21 @@ def _shifted_rectangle_pair() -> tuple[np.ndarray, np.ndarray]:
 _SHIFTED_RECTANGLES = _shifted_rectangle_pair()
 
 
+class TestFarnebackFlow(unittest.TestCase):
+    def test_estimates_a_synthetic_shift(self) -> None:
+        noise = np.random.default_rng(0).integers(0, 256, (120, 160), dtype=np.uint8)
+        source_image = cv2.GaussianBlur(noise, (9, 9), 0)
+        target_image = np.roll(source_image, (2, 4), axis=(0, 1))
+
+        result = FarnebackFlow(params=FarnebackParameters()).run(
+            source_image, target_image
+        )
+
+        self.assertEqual(result.flow.dtype, np.float32)
+        inner_flow = result.flow[30:-30, 30:-30].reshape(-1, 2)
+        np.testing.assert_allclose(np.median(inner_flow, axis=0), [4.0, 2.0], atol=0.2)
+
+
 class TestLucasKanadeSparseRLOF(unittest.TestCase):
     source_image: np.ndarray = _SHIFTED_RECTANGLES[0]
     target_image: np.ndarray = _SHIFTED_RECTANGLES[1]
