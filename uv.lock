@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T15:56:01.041592Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -509,7 +509,7 @@ dev = [
 requires-dist = [
     { name = "numpy", specifier = ">=2.3" },
     { name = "opencv-contrib-python", specifier = ">=5.0" },
-    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git" },
+    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main" },
     { name = "typing-extensions", specifier = ">=4.12" },
 ]
 
@@ -524,7 +524,7 @@ dev = [
 [[package]]
 name = "opencv-utility"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
 dependencies = [
     { name = "opencv-contrib-python" },
 ]
