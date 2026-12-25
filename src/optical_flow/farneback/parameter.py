@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import cast
 
 import cv2
 import numpy as np
@@ -47,12 +46,12 @@ class FarnebackParameters(OpticalFlowParameters):
         def compute_flow(
             source_image: np.ndarray, target_image: np.ndarray
         ) -> np.ndarray:
-            # OpenCV allocates the flow field when flow is None, but its stubs do
-            # not accept None there.
-            flow = cv2.calcOpticalFlowFarneback(  # type: ignore[call-overload]  # pyright: ignore[reportCallIssue, reportUnknownVariableType]
+            # OpenCV allocates the flow field when flow is empty. None does the
+            # same, but the stubs of OpenCV 5.0 do not accept it.
+            return cv2.calcOpticalFlowFarneback(
                 prev=source_image,
                 next=target_image,
-                flow=None,  # pyright: ignore[reportArgumentType]
+                flow=np.empty(0, dtype=np.float32),
                 pyr_scale=self.pyr_scale,
                 levels=self.levels,
                 winsize=self.winsize,
@@ -61,6 +60,5 @@ class FarnebackParameters(OpticalFlowParameters):
                 poly_sigma=self.poly_sigma,
                 flags=self.flags,
             )
-            return cast(np.ndarray, flow)
 
         return compute_flow

@@ -1,6 +1,5 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import cast
 
 import cv2
 import numpy as np
@@ -54,15 +53,14 @@ class MatchingVisualizer:
             Image with matches drawn.
         """
         best_matches = [m if isinstance(m, cv2.DMatch) else m[0] for m in matches]
-        # OpenCV allocates the output image when outImg is None, but its stubs
-        # do not accept None there.
-        drawn = cv2.drawMatches(  # type: ignore[call-overload]  # pyright: ignore[reportCallIssue, reportUnknownVariableType]
+        # OpenCV allocates the output image when outImg is empty. None does the
+        # same, but the stubs of OpenCV 5.0 do not accept it.
+        return cv2.drawMatches(
             img1,
             kps1,
             img2,
             kps2,
             best_matches,
-            None,  # pyright: ignore[reportArgumentType]
+            np.empty(0, dtype=np.uint8),
             flags=self.flags.to_cv2,
         )
-        return cast(np.ndarray, drawn)
