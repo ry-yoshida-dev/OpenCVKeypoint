@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer = "2026-12-19T12:29:47.412543Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -512,7 +512,7 @@ dev = [
 requires-dist = [
     { name = "numpy", specifier = ">=2.3" },
     { name = "opencv-contrib-python", specifier = ">=5.0" },
-    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=v0.0.1" },
+    { name = "opencv-utility", specifier = ">=0.0.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "typing-extensions", specifier = ">=4.12" },
 ]
 
@@ -527,9 +527,13 @@ dev = [
 [[package]]
 name = "opencv-utility"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=v0.0.1#2a7a152faada0c678ec3eb05d655f3c3019de242" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "opencv-contrib-python" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVUtility/releases/download/v0.0.1/opencv_utility-0.0.1.tar.gz", hash = "sha256:f0677018fe2560fd127feb8fd09d70c011975a776b0081f69c3f6aa10b043a1f" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/OpenCVUtility/releases/download/v0.0.1/opencv_utility-0.0.1-py3-none-any.whl", hash = "sha256:2d4ced99a517a10acfdac7a0ceaee3c7740d97797952d630ed54b157bc731bd6" },
 ]
 
 [[package]]
