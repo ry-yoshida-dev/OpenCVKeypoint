@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opencv_keypoint"
-version = "0.0.1"
+version = "0.0.2"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -19,7 +19,7 @@ classifiers = [
 dependencies = [
   "numpy>=2.3",
   "opencv-contrib-python>=5.0",
-  "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@main",
+  "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@v0.0.1",
   "typing-extensions>=4.12",
 ]
 
@@ -54,6 +54,11 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {opencv-utility = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
 
 [tool.ruff]
 target-version = "py311"

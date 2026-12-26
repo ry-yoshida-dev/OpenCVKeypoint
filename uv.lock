@@ -11,6 +11,9 @@ resolution-markers = [
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+opencv-utility = false
+
 [[package]]
 name = "ast-serialize"
 version = "0.13.1"
@@ -487,7 +490,7 @@ wheels = [
 
 [[package]]
 name = "opencv-keypoint"
-version = "0.0.1"
+version = "0.0.2"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -509,7 +512,7 @@ dev = [
 requires-dist = [
     { name = "numpy", specifier = ">=2.3" },
     { name = "opencv-contrib-python", specifier = ">=5.0" },
-    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main" },
+    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=v0.0.1" },
     { name = "typing-extensions", specifier = ">=4.12" },
 ]
 
@@ -524,7 +527,7 @@ dev = [
 [[package]]
 name = "opencv-utility"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=v0.0.1#2a7a152faada0c678ec3eb05d655f3c3019de242" }
 dependencies = [
     { name = "opencv-contrib-python" },
 ]
