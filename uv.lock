@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T12:29:46.066362Z"
+exclude-newer = "2026-12-19T12:29:47.412543Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -490,7 +490,7 @@ wheels = [
 
 [[package]]
 name = "opencv-keypoint"
-version = "0.0.1"
+version = "0.0.2"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
