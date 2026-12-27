@@ -37,14 +37,14 @@ class OpticalFlowMethod(Enum):
         """
         match self:
             case OpticalFlowMethod.FARNEBACK:
-                from .farneback import FarnebackFlow
+                from .farneback import FarnebackFlowProcessor
 
-                return FarnebackFlow
+                return FarnebackFlowProcessor
             case OpticalFlowMethod.LUCAS_KANADE:
-                from .lucas_kanade.pyr_lk import PyrLKFlow
+                from .lucas_kanade.pyr_lk import PyrLKFlowProcessor
 
-                return PyrLKFlow
+                return PyrLKFlowProcessor
             case OpticalFlowMethod.SPARSE_LUCAS_KANADE:
-                from .lucas_kanade.sparse_rlof import SparseRLOFFlow
+                from .lucas_kanade.sparse_rlof import SparseRLOFFlowProcessor
 
-                return SparseRLOFFlow
+                return SparseRLOFFlowProcessor

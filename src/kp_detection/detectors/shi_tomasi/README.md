@@ -1,4 +1,4 @@
-# shi_tomashi
+# shi_tomasi
 
 ## Overview
 
@@ -9,5 +9,5 @@ Shi-Tomasi corner detection (`cv2.goodFeaturesToTrack`) returning an
 
 | Component | Description |
 | --------- | ----------- |
-| [`detector.py`](./detector.py) | `ShiTomashiDetector` |
-| [`parameter.py`](./parameter.py) | `ShiTomashiParameters`, base fields plus Shi-Tomasi-specific options |
+| [`detector.py`](./detector.py) | `ShiTomasiDetector` |
+| [`parameter.py`](./parameter.py) | `ShiTomasiParameters`, base fields plus Shi-Tomasi-specific options |

@@ -12,7 +12,7 @@ from ..result import KeyPointDetectionResult, KPDetectionStep
 
 
 @dataclass
-class KPDetectionResult(
+class CV2KPDetectionResult(
     KeyPointDetectionResult[
         Sequence[cv2.KeyPoint],
         cv2.KeyPoint,
@@ -79,11 +79,11 @@ class KPDetectionResult(
         """
         if self.descriptors is None:
             return (
-                f"KPDetectionResult(keypoints.length={len(self.keypoints)}, "
+                f"CV2KPDetectionResult(keypoints.length={len(self.keypoints)}, "
                 "descriptors=None)"
             )
         return (
-            f"KPDetectionResult(keypoints.length={len(self.keypoints)}, "
+            f"CV2KPDetectionResult(keypoints.length={len(self.keypoints)}, "
             f"descriptors.shape={self.descriptors.shape})"
         )
 

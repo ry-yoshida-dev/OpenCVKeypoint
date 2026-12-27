@@ -8,30 +8,30 @@ from typing_extensions import override
 
 from ...detector import KeyPointDetector
 from ...results import ArrayKPDetectionResult
-from .parameter import ShiTomashiParameters
+from .parameter import ShiTomasiParameters
 
 
 @dataclass(repr=False, eq=False)
-class ShiTomashiDetector(
-    KeyPointDetector[None, None, ArrayKPDetectionResult, ShiTomashiParameters]
+class ShiTomasiDetector(
+    KeyPointDetector[None, None, ArrayKPDetectionResult, ShiTomasiParameters]
 ):
     """
-    ShiTomashi detector.
+    Shi-Tomasi detector.
 
     Attributes
     ----------
-    params: ShiTomashiParameters
+    params: ShiTomasiParameters
         Parameters for this detector (method, BRIEF flag, and Shi-Tomasi options).
     function: Callable[[np.ndarray, np.ndarray | None], np.ndarray]
-        The ShiTomashi function (image, optional mask).
+        The Shi-Tomasi function (image, optional mask).
     """
 
-    params: ShiTomashiParameters
+    params: ShiTomasiParameters
     function: Callable[[np.ndarray, np.ndarray | None], np.ndarray] = field(init=False)
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        self.function = self.params.shi_tomashi_function
+        self.function = self.params.shi_tomasi_function
 
     @override
     def _define_detector(self) -> tuple[None, None]:
@@ -89,4 +89,4 @@ class ShiTomashiDetector(
 
     @override
     def __str__(self) -> str:
-        return f"ShiTomashiDetector(params={self.params!r})"
+        return f"ShiTomasiDetector(params={self.params!r})"

@@ -1,11 +1,11 @@
-from .farneback import FarnebackFlow, FarnebackParameters, FarnebackResult
+from .farneback import FarnebackFlowProcessor, FarnebackParameters, FarnebackResult
 from .lucas_kanade import (
-    LucasKanadeFlow,
+    LucasKanadeFlowProcessor,
     LucasKanadeParameters,
     LucasKanadeResult,
-    PyrLKFlow,
+    PyrLKFlowProcessor,
     PyrLKParameters,
-    SparseRLOFFlow,
+    SparseRLOFFlowProcessor,
     SparseRLOFParameters,
 )
 from .method import OpticalFlowMethod
@@ -14,10 +14,10 @@ from .processor import OpticalFlowProcessor
 from .utils import OpticalFlowPreprocessor, OpticalFlowValidator
 
 __all__ = [
-    "FarnebackFlow",
+    "FarnebackFlowProcessor",
     "FarnebackParameters",
     "FarnebackResult",
-    "LucasKanadeFlow",
+    "LucasKanadeFlowProcessor",
     "LucasKanadeParameters",
     "LucasKanadeResult",
     "OpticalFlowMethod",
@@ -25,8 +25,8 @@ __all__ = [
     "OpticalFlowPreprocessor",
     "OpticalFlowProcessor",
     "OpticalFlowValidator",
-    "PyrLKFlow",
+    "PyrLKFlowProcessor",
     "PyrLKParameters",
-    "SparseRLOFFlow",
+    "SparseRLOFFlowProcessor",
     "SparseRLOFParameters",
 ]

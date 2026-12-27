@@ -14,9 +14,11 @@ from .result import FarnebackResult
 
 
 @dataclass(repr=False, eq=False)
-class FarnebackFlow(OpticalFlowProcessor[FarnebackParameters, FarnebackResult]):
+class FarnebackFlowProcessor(
+    OpticalFlowProcessor[FarnebackParameters, FarnebackResult]
+):
     """
-    FarnebackFlow is the processor for the Farneback optical flow.
+    FarnebackFlowProcessor is the processor for the Farneback optical flow.
 
     Attributes
     ----------
@@ -86,4 +88,4 @@ class FarnebackFlow(OpticalFlowProcessor[FarnebackParameters, FarnebackResult]):
 
     @override
     def __str__(self) -> str:
-        return f"FarnebackFlow(params={self.params!r})"
+        return f"FarnebackFlowProcessor(params={self.params!r})"

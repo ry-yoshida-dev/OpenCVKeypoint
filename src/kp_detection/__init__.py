@@ -1,25 +1,25 @@
 from .detectors import (
     HarrisParameters,
-    ShiTomashiParameters,
+    ShiTomasiParameters,
 )
 from .method import KPDetectionMethod
 from .parameter import KPDetectionParameters
 from .results import (
     ArrayKPDetectionResult,
+    CV2KPDetectionResult,
     DetectionResultUnion,
     KeyPointDetectionResult,
-    KPDetectionResult,
 )
 from .type_alias import KPDetector
 
 __all__ = [
     "KPDetector",
     "KPDetectionParameters",
-    "KPDetectionResult",
+    "CV2KPDetectionResult",
     "KeyPointDetectionResult",
     "DetectionResultUnion",
     "ArrayKPDetectionResult",
     "KPDetectionMethod",
     "HarrisParameters",
-    "ShiTomashiParameters",
+    "ShiTomasiParameters",
 ]

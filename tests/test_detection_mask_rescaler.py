@@ -11,7 +11,7 @@ from kp_detection import KPDetectionMethod
 from kp_detection.detectors.agast import AGASTDetector
 from kp_detection.detectors.harris.parameter import HarrisParameters
 from kp_detection.detectors.mser import MSERDetector
-from kp_detection.detectors.shi_tomashi.parameter import ShiTomashiParameters
+from kp_detection.detectors.shi_tomasi.parameter import ShiTomasiParameters
 from kp_detection.detectors.simple_blob import SimpleBlobDetector
 from kp_detection.parameter import KPDetectionParameters
 
@@ -38,7 +38,7 @@ class TestMaskRescaler(unittest.TestCase):
         self.assertEqual(scaled.min(), 0)
 
     def test_subclass_inherits_mask_rescaler(self) -> None:
-        shi_params = ShiTomashiParameters(scale_factor=2.0)
+        shi_params = ShiTomasiParameters(scale_factor=2.0)
         mask = np.ones((10, 10), dtype=np.uint8)
         scaled = shi_params.mask_rescaler(mask)
         self.assertEqual(scaled.shape, (20, 20))

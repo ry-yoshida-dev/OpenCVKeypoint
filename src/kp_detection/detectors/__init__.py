@@ -2,7 +2,7 @@ from .agast import AGASTDetector
 from .fast import FASTDetector
 from .harris import HarrisDetector, HarrisParameters
 from .mser import MSERDetector
-from .shi_tomashi import ShiTomashiDetector, ShiTomashiParameters
+from .shi_tomasi import ShiTomasiDetector, ShiTomasiParameters
 from .simple_blob import SimpleBlobDetector
 from .standard import StandardKPDetector
 
@@ -11,9 +11,9 @@ __all__ = [
     "FASTDetector",
     "MSERDetector",
     "SimpleBlobDetector",
-    "ShiTomashiDetector",
+    "ShiTomasiDetector",
     "HarrisDetector",
     "StandardKPDetector",
     "HarrisParameters",
-    "ShiTomashiParameters",
+    "ShiTomasiParameters",
 ]

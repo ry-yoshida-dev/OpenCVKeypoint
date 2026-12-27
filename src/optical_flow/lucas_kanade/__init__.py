@@ -1,15 +1,15 @@
 from .parameter import LucasKanadeParameters
-from .processor import LucasKanadeFlow
-from .pyr_lk import PyrLKFlow, PyrLKParameters
+from .processor import LucasKanadeFlowProcessor
+from .pyr_lk import PyrLKFlowProcessor, PyrLKParameters
 from .result import LucasKanadeResult
-from .sparse_rlof import SparseRLOFFlow, SparseRLOFParameters
+from .sparse_rlof import SparseRLOFFlowProcessor, SparseRLOFParameters
 
 __all__ = [
-    "LucasKanadeFlow",
+    "LucasKanadeFlowProcessor",
     "LucasKanadeParameters",
     "LucasKanadeResult",
-    "PyrLKFlow",
+    "PyrLKFlowProcessor",
     "PyrLKParameters",
-    "SparseRLOFFlow",
+    "SparseRLOFFlowProcessor",
     "SparseRLOFParameters",
 ]

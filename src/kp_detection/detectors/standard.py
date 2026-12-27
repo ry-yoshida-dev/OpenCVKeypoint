@@ -5,11 +5,11 @@ from typing_extensions import override
 from ..detector import KeyPointDetector
 from ..method import KPDetectionMethod
 from ..parameter import KPDetectionParameters
-from ..results import KPDetectionResult
+from ..results import CV2KPDetectionResult
 
 
 class StandardKPDetector(
-    KeyPointDetector[cv2.Feature2D, None, KPDetectionResult, KPDetectionParameters]
+    KeyPointDetector[cv2.Feature2D, None, CV2KPDetectionResult, KPDetectionParameters]
 ):
     """
     StandardKPDetector.
@@ -22,7 +22,7 @@ class StandardKPDetector(
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints in an image.
 
@@ -35,7 +35,7 @@ class StandardKPDetector(
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             OpenCV keypoints plus optional descriptor rows.
         """
         scaled_image = self.image_scaler(img)
@@ -47,7 +47,7 @@ class StandardKPDetector(
         if self.brief is not None:
             keypoints, descriptors = self.brief.compute(scaled_image, keypoints)
 
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=descriptors,

@@ -9,4 +9,4 @@ Sparse optical flow using OpenCV `calcOpticalFlowPyrLK` on grayscale images.
 | Component | Description |
 | --------- | ----------- |
 | [`parameter.py`](./parameter.py) | `PyrLKParameters` with `get_flow_func()` |
-| [`processor.py`](./processor.py) | `PyrLKFlow` processor with grayscale preprocessing |
+| [`processor.py`](./processor.py) | `PyrLKFlowProcessor` with grayscale preprocessing |

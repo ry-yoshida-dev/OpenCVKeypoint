@@ -4,9 +4,9 @@ from typing import TypeAlias
 
 from ..result import KPT, KeyPointDetectionResult, KPDetectionStep, KPElem
 from .array import ArrayKPDetectionResult
-from .cv2_keypoint import KPDetectionResult
+from .cv2_keypoint import CV2KPDetectionResult
 
-DetectionResultUnion: TypeAlias = KPDetectionResult | ArrayKPDetectionResult
+DetectionResultUnion: TypeAlias = CV2KPDetectionResult | ArrayKPDetectionResult
 
 __all__ = [
     "KPT",
@@ -14,6 +14,6 @@ __all__ = [
     "KeyPointDetectionResult",
     "KPDetectionStep",
     "DetectionResultUnion",
-    "KPDetectionResult",
+    "CV2KPDetectionResult",
     "ArrayKPDetectionResult",
 ]
