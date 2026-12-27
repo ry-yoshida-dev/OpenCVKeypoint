@@ -25,12 +25,12 @@ def _pair_with_outliers() -> PairedDetectionResult:
     gallery = np.add(cv2.perspectiveTransform(query, homography), shift)
     return PairedDetectionResult(
         query_det_result=ArrayKPDetectionResult(
-            method=KPDetectionMethod.SHI_TOMASHI,
+            method=KPDetectionMethod.SHI_TOMASI,
             keypoints=query.astype(np.float32),
             descriptors=None,
         ),
         gallery_det_result=ArrayKPDetectionResult(
-            method=KPDetectionMethod.SHI_TOMASHI,
+            method=KPDetectionMethod.SHI_TOMASI,
             keypoints=gallery.astype(np.float32),
             descriptors=None,
         ),
