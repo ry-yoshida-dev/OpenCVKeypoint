@@ -1,9 +1,9 @@
 from .parameter import FarnebackParameters
-from .processor import FarnebackFlow
+from .processor import FarnebackFlowProcessor
 from .result import FarnebackResult
 
 __all__ = [
-    "FarnebackFlow",
+    "FarnebackFlowProcessor",
     "FarnebackParameters",
     "FarnebackResult",
 ]

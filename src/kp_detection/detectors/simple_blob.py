@@ -4,12 +4,12 @@ from typing_extensions import override
 
 from ..detector import KeyPointDetector
 from ..parameter import KPDetectionParameters
-from ..results import KPDetectionResult
+from ..results import CV2KPDetectionResult
 
 
 class SimpleBlobDetector(
     KeyPointDetector[
-        cv2.SimpleBlobDetector, None, KPDetectionResult, KPDetectionParameters
+        cv2.SimpleBlobDetector, None, CV2KPDetectionResult, KPDetectionParameters
     ]
 ):
     """
@@ -35,7 +35,7 @@ class SimpleBlobDetector(
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints in an image.
 
@@ -49,14 +49,14 @@ class SimpleBlobDetector(
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             The result of keypoint detection.
         """
         self._warn_if_mask_unused(mask)
         scaled_image = self.image_scaler(img)
         keypoints = self.detector.detect(scaled_image, None)
 
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=np.array([]),

@@ -7,12 +7,12 @@ from typing_extensions import override
 
 from ...method import OpticalFlowMethod
 from ...utils import OpticalFlowPreprocessor
-from ..processor import LucasKanadeFlow
+from ..processor import LucasKanadeFlowProcessor
 from .parameter import PyrLKParameters
 
 
 @dataclass(repr=False, eq=False)
-class PyrLKFlow(LucasKanadeFlow[PyrLKParameters]):
+class PyrLKFlowProcessor(LucasKanadeFlowProcessor[PyrLKParameters]):
     """
     Sparse optical flow processor backed by ``cv2.calcOpticalFlowPyrLK``.
 

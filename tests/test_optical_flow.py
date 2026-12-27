@@ -9,25 +9,27 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from kp_detection.detectors.shi_tomashi.parameter import ShiTomashiParameters
+from kp_detection.detectors.shi_tomasi.parameter import ShiTomasiParameters
 from optical_flow import (
-    FarnebackFlow,
+    FarnebackFlowProcessor,
     FarnebackParameters,
     FarnebackResult,
     LucasKanadeResult,
     OpticalFlowPreprocessor,
-    PyrLKFlow,
+    PyrLKFlowProcessor,
     PyrLKParameters,
-    SparseRLOFFlow,
+    SparseRLOFFlowProcessor,
     SparseRLOFParameters,
 )
 
 
 class TestOpticalFlowValidation(unittest.TestCase):
-    farneback: FarnebackFlow = FarnebackFlow(params=FarnebackParameters())
-    lucas_kanade: PyrLKFlow = PyrLKFlow(
+    farneback: FarnebackFlowProcessor = FarnebackFlowProcessor(
+        params=FarnebackParameters()
+    )
+    lucas_kanade: PyrLKFlowProcessor = PyrLKFlowProcessor(
         params=PyrLKParameters(),
-        keypoint_params=ShiTomashiParameters(max_corners=20),
+        keypoint_params=ShiTomasiParameters(max_corners=20),
     )
 
     def test_raises_on_shape_mismatch(self) -> None:
@@ -198,13 +200,13 @@ def _shifted_rectangle_pair() -> tuple[np.ndarray, np.ndarray]:
 _SHIFTED_RECTANGLES = _shifted_rectangle_pair()
 
 
-class TestFarnebackFlow(unittest.TestCase):
+class TestFarnebackFlowProcessor(unittest.TestCase):
     def test_estimates_a_synthetic_shift(self) -> None:
         noise = np.random.default_rng(0).integers(0, 256, (120, 160), dtype=np.uint8)
         source_image = cv2.GaussianBlur(noise, (9, 9), 0)
         target_image = np.roll(source_image, (2, 4), axis=(0, 1))
 
-        result = FarnebackFlow(params=FarnebackParameters()).run(
+        result = FarnebackFlowProcessor(params=FarnebackParameters()).run(
             source_image, target_image
         )
 
@@ -216,10 +218,10 @@ class TestFarnebackFlow(unittest.TestCase):
 class TestLucasKanadeSparseRLOF(unittest.TestCase):
     source_image: np.ndarray = _SHIFTED_RECTANGLES[0]
     target_image: np.ndarray = _SHIFTED_RECTANGLES[1]
-    keypoint_params: ShiTomashiParameters = ShiTomashiParameters(max_corners=30)
+    keypoint_params: ShiTomasiParameters = ShiTomasiParameters(max_corners=30)
 
     def test_sparse_rlof_tracks_synthetic_shift(self) -> None:
-        flow = SparseRLOFFlow(
+        flow = SparseRLOFFlowProcessor(
             params=SparseRLOFParameters(),
             keypoint_params=self.keypoint_params,
         )
@@ -230,11 +232,11 @@ class TestLucasKanadeSparseRLOF(unittest.TestCase):
         np.testing.assert_allclose(result.mean_flow, [4.0, 2.0], atol=1.0)
 
     def test_sparse_rlof_matches_pyr_lk_on_same_input(self) -> None:
-        pyr_lk = PyrLKFlow(
+        pyr_lk = PyrLKFlowProcessor(
             params=PyrLKParameters(),
             keypoint_params=self.keypoint_params,
         )
-        sparse_rlof = SparseRLOFFlow(
+        sparse_rlof = SparseRLOFFlowProcessor(
             params=SparseRLOFParameters(),
             keypoint_params=self.keypoint_params,
         )

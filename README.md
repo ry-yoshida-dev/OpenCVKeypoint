@@ -23,7 +23,7 @@ Supported detectors (`KPDetectionMethod`):
 | FAST | Corner | — |
 | AGAST | Corner | — |
 | Harris | Corner | — |
-| ShiTomashi | Corner | — |
+| ShiTomasi | Corner | — |
 | MSER | Blob | — |
 | SimpleBlob | Blob | — |
 
@@ -78,18 +78,23 @@ cv2.imwrite("matches.jpg", matched_image)
 ### Optical flow
 
 ```python
-from kp_detection.detectors import ShiTomashiParameters
-from optical_flow import FarnebackFlow, FarnebackParameters, PyrLKFlow, PyrLKParameters
+from kp_detection.detectors import ShiTomasiParameters
+from optical_flow import (
+    FarnebackFlowProcessor,
+    FarnebackParameters,
+    PyrLKFlowProcessor,
+    PyrLKParameters,
+)
 
 flow = (
-    FarnebackFlow(params=FarnebackParameters(scale_factor=0.5))
+    FarnebackFlowProcessor(params=FarnebackParameters(scale_factor=0.5))
     .run(source_image, target_image)
     .flow
 )
 
-sparse = PyrLKFlow(
+sparse = PyrLKFlowProcessor(
     params=PyrLKParameters(scale_factor=0.5),
-    keypoint_params=ShiTomashiParameters(max_corners=100),
+    keypoint_params=ShiTomasiParameters(max_corners=100),
 ).run(source_image, target_image)
 sparse.target_keypoints
 ```

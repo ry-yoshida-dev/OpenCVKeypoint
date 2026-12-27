@@ -8,12 +8,14 @@ from numpy.typing import NDArray
 from typing_extensions import override
 
 from ...detector import KeyPointDetector
-from ...results import KPDetectionResult
+from ...results import CV2KPDetectionResult
 from .parameter import HarrisParameters
 
 
 @dataclass(repr=False, eq=False)
-class HarrisDetector(KeyPointDetector[None, None, KPDetectionResult, HarrisParameters]):
+class HarrisDetector(
+    KeyPointDetector[None, None, CV2KPDetectionResult, HarrisParameters]
+):
     """
     Harris detector.
 
@@ -49,7 +51,7 @@ class HarrisDetector(KeyPointDetector[None, None, KPDetectionResult, HarrisParam
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints (single-channel image expected by the Harris response).
 
@@ -62,7 +64,7 @@ class HarrisDetector(KeyPointDetector[None, None, KPDetectionResult, HarrisParam
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             OpenCV keypoints; the descriptors field is an empty array (no float descriptors).
         """
         detection_mask = self._scaled_detection_mask(mask)
@@ -89,7 +91,7 @@ class HarrisDetector(KeyPointDetector[None, None, KPDetectionResult, HarrisParam
             cv2.KeyPoint(x=float(column), y=float(row), size=3.0)
             for row, column in corner_positions.tolist()
         ]
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=None,

@@ -3,7 +3,7 @@
 ## Overview
 
 Keypoint detection with OpenCV-backed algorithms. A `KPDetectionParameters` (or a
-method-specific parameter class) builds a detector, which returns a `KPDetectionResult`
+method-specific parameter class) builds a detector, which returns a `CV2KPDetectionResult`
 (`cv2.KeyPoint` based) or an `ArrayKPDetectionResult` (coordinate array based) in
 input-image coordinates.
 
@@ -26,16 +26,16 @@ from kp_detection import (
     HarrisParameters,
     KPDetectionMethod,
     KPDetectionParameters,
-    KPDetectionResult,
-    ShiTomashiParameters,
+    CV2KPDetectionResult,
+    ShiTomasiParameters,
 )
 from kp_detection.detectors import StandardKPDetector
 
 params = KPDetectionParameters(method=KPDetectionMethod.SIFT, scale_factor=0.5)
-result: KPDetectionResult = StandardKPDetector(params=params).detect(image)
+result: CV2KPDetectionResult = StandardKPDetector(params=params).detect(image)
 
 corners = (
-    ShiTomashiParameters(max_corners=200, min_distance=5).build_detector().detect(image)
+    ShiTomasiParameters(max_corners=200, min_distance=5).build_detector().detect(image)
 )
 harris = HarrisParameters(corner_th=0.02).build_detector().detect(image)
 ```

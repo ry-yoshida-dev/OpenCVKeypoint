@@ -10,14 +10,14 @@ import numpy as np
 from typing_extensions import override
 
 if TYPE_CHECKING:
-    from .detector import ShiTomashiDetector
+    from .detector import ShiTomasiDetector
 
 from ...method import KPDetectionMethod
 from ...parameter import KPDetectionParameters
 
 
 @dataclass
-class ShiTomashiParameters(KPDetectionParameters):
+class ShiTomasiParameters(KPDetectionParameters):
     """
     Parameters for Shi–Tomasi keypoint detection (base fields plus detector-specific options).
 
@@ -43,7 +43,7 @@ class ShiTomashiParameters(KPDetectionParameters):
         If useHarrisDetector is False, this parameter is not used.
     """
 
-    method: KPDetectionMethod = KPDetectionMethod.SHI_TOMASHI
+    method: KPDetectionMethod = KPDetectionMethod.SHI_TOMASI
     max_corners: int = 1000
     quality_level: float = 0.01
     min_distance: int = 1
@@ -52,13 +52,13 @@ class ShiTomashiParameters(KPDetectionParameters):
     k: float = 0.04
 
     def __post_init__(self) -> None:
-        if self.method != KPDetectionMethod.SHI_TOMASHI:
+        if self.method != KPDetectionMethod.SHI_TOMASI:
             warnings.warn(
-                f"method was {self.method!r}; using method=KPDetectionMethod.SHI_TOMASHI "
-                + "for ShiTomashiParameters.",
+                f"method was {self.method!r}; using method=KPDetectionMethod.SHI_TOMASI "
+                + "for ShiTomasiParameters.",
                 stacklevel=2,
             )
-            self.method = KPDetectionMethod.SHI_TOMASHI
+            self.method = KPDetectionMethod.SHI_TOMASI
         super().__post_init__()
         if self.max_corners <= 0:
             raise ValueError("max_corners must be a positive integer")
@@ -72,11 +72,11 @@ class ShiTomashiParameters(KPDetectionParameters):
             raise ValueError("k must be a positive number")
 
     @property
-    def shi_tomashi_function(
+    def shi_tomasi_function(
         self,
     ) -> Callable[[np.ndarray, np.ndarray | None], np.ndarray]:
         """
-        Define the ShiTomashi function.
+        Define the Shi-Tomasi function.
 
         Returns
         -------
@@ -101,15 +101,15 @@ class ShiTomashiParameters(KPDetectionParameters):
         return detect_corners
 
     @override
-    def build_detector(self) -> ShiTomashiDetector:
+    def build_detector(self) -> ShiTomasiDetector:
         """
         Build a Shi–Tomasi detector instance based on the parameters.
 
         Returns
         -------
-        ShiTomashiDetector:
+        ShiTomasiDetector:
             Shi–Tomasi detector instance.
         """
-        from .detector import ShiTomashiDetector
+        from .detector import ShiTomasiDetector
 
-        return ShiTomashiDetector(params=self)
+        return ShiTomasiDetector(params=self)

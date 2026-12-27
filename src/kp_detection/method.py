@@ -5,14 +5,12 @@ from typing import TYPE_CHECKING, TypeAlias
 
 if TYPE_CHECKING:
     from .detectors.harris.parameter import HarrisParameters
-    from .detectors.shi_tomashi.parameter import ShiTomashiParameters
+    from .detectors.shi_tomasi.parameter import ShiTomasiParameters
     from .parameter import KPDetectionParameters
     from .type_alias import KPDetector
 
     DetectionParameterClass: TypeAlias = (
-        type[KPDetectionParameters]
-        | type[ShiTomashiParameters]
-        | type[HarrisParameters]
+        type[KPDetectionParameters] | type[ShiTomasiParameters] | type[HarrisParameters]
     )
 
 
@@ -39,7 +37,7 @@ class KPDetectionMethod(Enum):
     AGAST = "AGAST"
     FAST = "FAST"
     HARRIS = "Harris"
-    SHI_TOMASHI = "ShiTomashi"
+    SHI_TOMASI = "ShiTomashi"
     AKAZE = "AKAZE"
     BRISK = "BRISK"
     KAZE = "KAZE"
@@ -194,10 +192,10 @@ class KPDetectionMethod(Enum):
                 from .detectors import SimpleBlobDetector
 
                 return SimpleBlobDetector
-            case KPDetectionMethod.SHI_TOMASHI:
-                from .detectors import ShiTomashiDetector
+            case KPDetectionMethod.SHI_TOMASI:
+                from .detectors import ShiTomasiDetector
 
-                return ShiTomashiDetector
+                return ShiTomasiDetector
             case KPDetectionMethod.HARRIS:
                 from .detectors import HarrisDetector
 
@@ -207,23 +205,21 @@ class KPDetectionMethod(Enum):
     def parameter_class(
         self,
     ) -> (
-        type[KPDetectionParameters]
-        | type[ShiTomashiParameters]
-        | type[HarrisParameters]
+        type[KPDetectionParameters] | type[ShiTomasiParameters] | type[HarrisParameters]
     ):
         """
         Get the parameter class for the method.
 
         Returns
         -------
-        type[KPDetectionParameters] | type[ShiTomashiParameters] | type[HarrisParameters]:
+        type[KPDetectionParameters] | type[ShiTomasiParameters] | type[HarrisParameters]:
             The parameter class for the method.
         """
         match self:
-            case KPDetectionMethod.SHI_TOMASHI:
-                from .detectors.shi_tomashi.parameter import ShiTomashiParameters
+            case KPDetectionMethod.SHI_TOMASI:
+                from .detectors.shi_tomasi.parameter import ShiTomasiParameters
 
-                return ShiTomashiParameters
+                return ShiTomasiParameters
             case KPDetectionMethod.HARRIS:
                 from .detectors.harris.parameter import HarrisParameters
 

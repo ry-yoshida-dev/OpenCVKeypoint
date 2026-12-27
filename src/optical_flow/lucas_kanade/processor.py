@@ -7,7 +7,7 @@ from typing import Generic, TypeVar
 import numpy as np
 from typing_extensions import override
 
-from kp_detection.detectors import ShiTomashiDetector, ShiTomashiParameters
+from kp_detection.detectors import ShiTomasiDetector, ShiTomasiParameters
 
 from ..method import OpticalFlowMethod
 from ..processor import OpticalFlowProcessor
@@ -20,7 +20,7 @@ ParamsT = TypeVar("ParamsT", bound=LucasKanadeParameters)
 
 
 @dataclass(repr=False, eq=False)
-class LucasKanadeFlow(
+class LucasKanadeFlowProcessor(
     OpticalFlowProcessor[ParamsT, LucasKanadeResult],
     ABC,
     Generic[ParamsT],
@@ -32,21 +32,21 @@ class LucasKanadeFlow(
     ----------
     params: ParamsT
         Parameters for the selected sparse flow variant.
-    keypoint_params: ShiTomashiParameters
+    keypoint_params: ShiTomasiParameters
         Parameters for Shi-Tomasi keypoint detection.
-    shi_tomashi_detector: ShiTomashiDetector
+    shi_tomasi_detector: ShiTomasiDetector
         Detector used to seed sparse flow keypoints.
     flow_function: LucasKanadeFlowFunction
         Sparse flow callable selected by ``params.get_flow_func()``.
     """
 
     params: ParamsT
-    keypoint_params: ShiTomashiParameters
-    shi_tomashi_detector: ShiTomashiDetector = field(init=False)
+    keypoint_params: ShiTomasiParameters
+    shi_tomasi_detector: ShiTomasiDetector = field(init=False)
     flow_function: LucasKanadeFlowFunction = field(init=False)
 
     def __post_init__(self) -> None:
-        self.shi_tomashi_detector = self.keypoint_params.build_detector()
+        self.shi_tomasi_detector = self.keypoint_params.build_detector()
         self.flow_function = self.params.get_flow_func()
 
     @override
@@ -153,7 +153,7 @@ class LucasKanadeFlow(
         # Sparse RLOF works on 3-channel images, but Shi-Tomasi needs grayscale.
         detection_image = OpticalFlowPreprocessor.to_grayscale(source_image)
         source_keypoints = np.array(
-            self.shi_tomashi_detector.detect(detection_image, mask=mask).keypoints
+            self.shi_tomasi_detector.detect(detection_image, mask=mask).keypoints
         )
 
         if np.any(np.isnan(source_keypoints)):

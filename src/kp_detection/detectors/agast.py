@@ -4,14 +4,14 @@ from typing_extensions import override
 
 from ..detector import KeyPointDetector
 from ..parameter import KPDetectionParameters
-from ..results import KPDetectionResult
+from ..results import CV2KPDetectionResult
 
 
 class AGASTDetector(
     KeyPointDetector[
         cv2.xfeatures2d.AgastFeatureDetector,
         cv2.xfeatures2d.BriefDescriptorExtractor,
-        KPDetectionResult,
+        CV2KPDetectionResult,
         KPDetectionParameters,
     ]
 ):
@@ -47,7 +47,7 @@ class AGASTDetector(
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints in an image.
 
@@ -61,7 +61,7 @@ class AGASTDetector(
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             The result of keypoint detection.
         """
         self._warn_if_mask_unused(mask)
@@ -69,7 +69,7 @@ class AGASTDetector(
         keypoints = self.detector.detect(scaled_image, None)
         keypoints, descriptors = self.extractor.compute(scaled_image, keypoints)
 
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=descriptors,

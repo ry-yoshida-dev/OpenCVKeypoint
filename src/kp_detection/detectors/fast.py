@@ -4,11 +4,11 @@ from typing_extensions import override
 
 from ..detector import KeyPointDetector
 from ..parameter import KPDetectionParameters
-from ..results import KPDetectionResult
+from ..results import CV2KPDetectionResult
 
 
 class FASTDetector(
-    KeyPointDetector[cv2.Feature2D, None, KPDetectionResult, KPDetectionParameters]
+    KeyPointDetector[cv2.Feature2D, None, CV2KPDetectionResult, KPDetectionParameters]
 ):
     """
     FAST detector.
@@ -33,7 +33,7 @@ class FASTDetector(
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints in an image.
 
@@ -46,12 +46,12 @@ class FASTDetector(
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             The result of keypoint detection.
         """
         keypoints = self.detector.detect(self.image_scaler(img), None)
 
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=None,

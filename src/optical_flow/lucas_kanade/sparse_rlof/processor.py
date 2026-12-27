@@ -8,12 +8,12 @@ from typing_extensions import override
 
 from ...method import OpticalFlowMethod
 from ...utils import OpticalFlowPreprocessor
-from ..processor import LucasKanadeFlow
+from ..processor import LucasKanadeFlowProcessor
 from .parameter import SparseRLOFParameters
 
 
 @dataclass(repr=False, eq=False)
-class SparseRLOFFlow(LucasKanadeFlow[SparseRLOFParameters]):
+class SparseRLOFFlowProcessor(LucasKanadeFlowProcessor[SparseRLOFParameters]):
     """
     Sparse optical flow processor backed by ``cv2.optflow.calcOpticalFlowSparseRLOF``.
 

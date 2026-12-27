@@ -20,9 +20,9 @@ result containers that restore coordinates to the original image via `scale()`.
 ## Examples
 
 ```python
-from optical_flow import FarnebackFlow, FarnebackParameters, OpticalFlowMethod
+from optical_flow import FarnebackFlowProcessor, FarnebackParameters, OpticalFlowMethod
 
-processor = FarnebackFlow(params=FarnebackParameters(scale_factor=0.5))
+processor = FarnebackFlowProcessor(params=FarnebackParameters(scale_factor=0.5))
 assert processor.method is OpticalFlowMethod.FARNEBACK
 flow = processor.run(source_image, target_image).flow
 ```

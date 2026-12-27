@@ -14,4 +14,4 @@ Detector classes, one per algorithm, each extending `KeyPointDetector`.
 | [`mser.py`](./mser.py) | MSER blob detector |
 | [`simple_blob.py`](./simple_blob.py) | `cv2.SimpleBlobDetector` wrapper |
 | [`harris/`](./harris/README.md) | Harris corner detector and its parameters |
-| [`shi_tomashi/`](./shi_tomashi/README.md) | Shi-Tomasi corner detector (`goodFeaturesToTrack`) and its parameters |
+| [`shi_tomasi/`](./shi_tomasi/README.md) | Shi-Tomasi corner detector (`goodFeaturesToTrack`) and its parameters |

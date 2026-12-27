@@ -1,7 +1,7 @@
 from .parameter import PyrLKParameters
-from .processor import PyrLKFlow
+from .processor import PyrLKFlowProcessor
 
 __all__ = [
-    "PyrLKFlow",
+    "PyrLKFlowProcessor",
     "PyrLKParameters",
 ]

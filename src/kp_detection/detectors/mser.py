@@ -4,11 +4,13 @@ from typing_extensions import override
 
 from ..detector import KeyPointDetector
 from ..parameter import KPDetectionParameters
-from ..results import KPDetectionResult
+from ..results import CV2KPDetectionResult
 
 
 class MSERDetector(
-    KeyPointDetector[cv2.MSER, cv2.Feature2D, KPDetectionResult, KPDetectionParameters]
+    KeyPointDetector[
+        cv2.MSER, cv2.Feature2D, CV2KPDetectionResult, KPDetectionParameters
+    ]
 ):
     """
     MSER detector.
@@ -35,7 +37,7 @@ class MSERDetector(
     @override
     def detect(
         self, img: np.ndarray, mask: np.ndarray | None = None
-    ) -> KPDetectionResult:
+    ) -> CV2KPDetectionResult:
         """
         Detect keypoints in an image.
 
@@ -49,7 +51,7 @@ class MSERDetector(
 
         Returns
         -------
-        KPDetectionResult
+        CV2KPDetectionResult
             The result of keypoint detection.
         """
         self._warn_if_mask_unused(mask)
@@ -62,7 +64,7 @@ class MSERDetector(
             for region in regions
             for pt in region
         ]
-        result = KPDetectionResult(
+        result = CV2KPDetectionResult(
             method=self.params.method,
             keypoints=keypoints,
             descriptors=np.array([]),

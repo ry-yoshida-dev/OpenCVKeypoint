@@ -123,7 +123,7 @@ class KPDetectionParameters:
         """
         Build a keypoint detector instance based on the parameters.
 
-        For SHI_TOMASHI use ShiTomashiParameters; for HARRIS use HarrisParameters.
+        For SHI_TOMASI use ShiTomasiParameters; for HARRIS use HarrisParameters.
         Calling this on base KPDetectionParameters with those methods raises ValueError.
         Other methods use this class as-is.
 
@@ -131,11 +131,11 @@ class KPDetectionParameters:
         -------
         KPDetector
             Detector instance for methods handled by KPDetectionParameters.
-            Shi-Tomasi and Harris are built from ShiTomashiParameters and HarrisParameters.
+            Shi-Tomasi and Harris are built from ShiTomasiParameters and HarrisParameters.
         """
-        if self.method in [KPDetectionMethod.SHI_TOMASHI, KPDetectionMethod.HARRIS]:
+        if self.method in [KPDetectionMethod.SHI_TOMASI, KPDetectionMethod.HARRIS]:
             raise ValueError(
-                f"Invalid method: {self.method}, Shi-Tomasi and Harris are built from ShiTomashiParameters and HarrisParameters."
+                f"Invalid method: {self.method}, Shi-Tomasi and Harris are built from ShiTomasiParameters and HarrisParameters."
             )
         detector_class = self.method.detector_class
         return detector_class(params=self)

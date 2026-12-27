@@ -2,7 +2,7 @@
 
 ## Overview
 
-Harris corner detection returning a `KPDetectionResult`.
+Harris corner detection returning a `CV2KPDetectionResult`.
 
 ## Components
 
