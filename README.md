@@ -1,5 +1,8 @@
 # OpenCVKeypoint
 
+> **Archived.** This package is no longer maintained. Use
+> [ImageKeypoint](https://github.com/ry-yoshida-dev/ImageKeypoint), its successor, instead.
+
 ## Overview
 
 OpenCVKeypoint wraps OpenCV keypoint detection, descriptor matching and optical flow in
